@@ -55,5 +55,3 @@
 **想拿结果导入表格或后端怎么办？** 对助手说「报告照常给我，再附一份 JSON」。复盘自己的作品时可以请助手导出 CSV。开发者可查看 [固定词表](yibu-douyin-kit/references/taxonomy.json)、[输出格式](yibu-douyin-kit/references/analysis.schema.json) 和 [示例数据](yibu-douyin-kit/references/example-analysis.json)。
 
 本项目基于花叔的抖音百宝箱定制，保留原作的 MIT 许可。[原项目](https://github.com/alchaincyf/huashu-douyin-kit) · [许可证](LICENSE)
-
- z
