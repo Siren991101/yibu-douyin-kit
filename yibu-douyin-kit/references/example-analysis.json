@@ -1,0 +1,217 @@
+{
+  "video_id": null,
+  "taxonomy_version": "2026-12-06.1",
+  "segments": [
+    {
+      "id": "s1",
+      "start_sec": 0,
+      "end_sec": 4,
+      "timing": "approximate",
+      "evidence": [
+        {
+          "id": "v1",
+          "type": "frame",
+          "text": "虚构画面：白色桌面前只有一只手托着黄色DHA纸盒，无人物面部；镜头为手和纸盒的局部特写。",
+          "at_sec": 1
+        },
+        {
+          "id": "t1",
+          "type": "subtitle",
+          "text": "四盒一百多元，我想低价买到。",
+          "at_sec": 1
+        }
+      ],
+      "annotations": {
+        "person": {
+          "label": "无人",
+          "detail": "无人·手部展示产品",
+          "status": "observed",
+          "evidence_ids": [
+            "v1"
+          ]
+        },
+        "location": {
+          "label": "桌面/静物摆拍",
+          "detail": "白色桌面摆拍",
+          "status": "observed",
+          "evidence_ids": [
+            "v1"
+          ]
+        },
+        "product_form": {
+          "label": "盒装产品",
+          "detail": "黄色DHA纸盒（手持）",
+          "status": "observed",
+          "evidence_ids": [
+            "v1"
+          ]
+        },
+        "product_expression": {
+          "label": "讲价格促销",
+          "detail": "四盒一百多元",
+          "status": "observed",
+          "evidence_ids": [
+            "t1"
+          ]
+        },
+        "action": {
+          "label": "手部操作产品",
+          "detail": "手托黄色DHA纸盒",
+          "status": "observed",
+          "evidence_ids": [
+            "v1"
+          ]
+        },
+        "consumer_need": {
+          "label": "价格利益需求",
+          "detail": "我想低价买到",
+          "status": "observed",
+          "evidence_ids": [
+            "t1"
+          ]
+        },
+        "time_point": {
+          "label": null,
+          "detail": "",
+          "status": "not_present",
+          "evidence_ids": []
+        },
+        "shot_scale": {
+          "label": "特写",
+          "detail": "手和纸盒的局部特写",
+          "status": "observed",
+          "evidence_ids": [
+            "v1"
+          ]
+        },
+        "pain_point": {
+          "label": "无明确痛点",
+          "detail": "无明确痛点",
+          "status": "observed",
+          "evidence_ids": [
+            "t1"
+          ]
+        }
+      },
+      "copywriting_basis": [
+        {
+          "quote": "四盒一百多元",
+          "reason": "明确给出产品组合数量与价格，属于价格促销表达；其中数字不作为时间信息。",
+          "dimension": "product_expression",
+          "label": "讲价格促销",
+          "evidence_ids": [
+            "t1"
+          ]
+        },
+        {
+          "quote": "我想低价买到",
+          "reason": "直接明示低价购买的期望，归价格利益需求。",
+          "dimension": "consumer_need",
+          "label": "价格利益需求",
+          "evidence_ids": [
+            "t1"
+          ]
+        },
+        {
+          "quote": "四盒一百多元，我想低价买到。",
+          "reason": "本虚构片段的完整字幕只有价格及期望，没有明示担忧或痛点。",
+          "dimension": "pain_point",
+          "label": "无明确痛点",
+          "evidence_ids": [
+            "t1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "start_sec": null,
+      "end_sec": null,
+      "timing": "unknown",
+      "evidence": [
+        {
+          "id": "p1",
+          "type": "transcript",
+          "text": "价格有点贵，我怕买贵。",
+          "at_sec": null
+        }
+      ],
+      "annotations": {
+        "person": {
+          "label": null,
+          "detail": "未提供该片段画面，不能从台词推断。",
+          "status": "insufficient_evidence",
+          "evidence_ids": []
+        },
+        "location": {
+          "label": null,
+          "detail": "未提供该片段画面，不能从台词推断。",
+          "status": "insufficient_evidence",
+          "evidence_ids": []
+        },
+        "product_form": {
+          "label": null,
+          "detail": "未提供该片段画面，不能从台词推断。",
+          "status": "insufficient_evidence",
+          "evidence_ids": []
+        },
+        "product_expression": {
+          "label": null,
+          "detail": "",
+          "status": "not_present",
+          "evidence_ids": []
+        },
+        "action": {
+          "label": null,
+          "detail": "未提供该片段画面，不能从台词推断。",
+          "status": "insufficient_evidence",
+          "evidence_ids": []
+        },
+        "consumer_need": {
+          "label": null,
+          "detail": "",
+          "status": "not_present",
+          "evidence_ids": []
+        },
+        "time_point": {
+          "label": null,
+          "detail": "",
+          "status": "not_present",
+          "evidence_ids": []
+        },
+        "shot_scale": {
+          "label": null,
+          "detail": "未提供该片段画面，不能从台词推断。",
+          "status": "insufficient_evidence",
+          "evidence_ids": []
+        },
+        "pain_point": {
+          "label": "价格顾虑",
+          "detail": "价格顾虑·怕买贵",
+          "status": "observed",
+          "evidence_ids": [
+            "p1"
+          ]
+        }
+      },
+      "copywriting_basis": [
+        {
+          "quote": "我怕买贵",
+          "reason": "明确表达购买价格方面的担忧，填痛点；没有明示购买期望。",
+          "dimension": "pain_point",
+          "label": "价格顾虑",
+          "evidence_ids": [
+            "p1"
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_data": [
+    "s2无画面、无时码"
+  ],
+  "notes": [
+    "纯虚构校验示例：所有画面、台词与秒数均为构造，不对应任何真实视频。",
+    "s1价格和数量不自动填时间点；s2缺画面时不猜人物、地点、动作、形态和景别。"
+  ]
+}

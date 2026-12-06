@@ -1,0 +1,1166 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "video_id",
+    "taxonomy_version",
+    "segments",
+    "missing_data",
+    "notes"
+  ],
+  "properties": {
+    "video_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "taxonomy_version": {
+      "const": "2026-12-06.1"
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start_sec",
+          "end_sec",
+          "timing",
+          "evidence",
+          "annotations",
+          "copywriting_basis"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "start_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "timing": {
+            "enum": [
+              "exact",
+              "approximate",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "text",
+                "at_sec"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "type": {
+                  "enum": [
+                    "comment",
+                    "frame",
+                    "metadata",
+                    "on_screen_text",
+                    "speech",
+                    "subtitle",
+                    "transcript",
+                    "video",
+                    "visual_description"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "at_sec": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "annotations": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "person",
+              "location",
+              "product_form",
+              "product_expression",
+              "action",
+              "consumer_need",
+              "time_point",
+              "shot_scale",
+              "pain_point"
+            ],
+            "properties": {
+              "person": {
+                "$ref": "#/$defs/personAnnotation"
+              },
+              "location": {
+                "$ref": "#/$defs/locationAnnotation"
+              },
+              "product_form": {
+                "$ref": "#/$defs/product_formAnnotation"
+              },
+              "product_expression": {
+                "$ref": "#/$defs/product_expressionAnnotation"
+              },
+              "action": {
+                "$ref": "#/$defs/actionAnnotation"
+              },
+              "consumer_need": {
+                "$ref": "#/$defs/consumer_needAnnotation"
+              },
+              "time_point": {
+                "$ref": "#/$defs/time_pointAnnotation"
+              },
+              "shot_scale": {
+                "$ref": "#/$defs/shot_scaleAnnotation"
+              },
+              "pain_point": {
+                "$ref": "#/$defs/pain_pointAnnotation"
+              }
+            }
+          },
+          "copywriting_basis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "quote",
+                "reason",
+                "dimension",
+                "label",
+                "evidence_ids"
+              ],
+              "properties": {
+                "quote": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "dimension": {
+                  "enum": [
+                    "consumer_need",
+                    "pain_point",
+                    "product_expression",
+                    "time_point"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "dimension": {
+                        "const": "consumer_need"
+                      }
+                    },
+                    "required": [
+                      "dimension"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "升学焦虑痛点",
+                          "学业成绩焦虑",
+                          "营养效果期待",
+                          "促销囤货机制",
+                          "安全口感安心",
+                          "从众认同需求",
+                          "年龄学段营养需求",
+                          "价格利益需求",
+                          "质疑求证钩子",
+                          "稀缺紧迫需求"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "dimension": {
+                        "const": "pain_point"
+                      }
+                    },
+                    "required": [
+                      "dimension"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "压力大",
+                          "上课犯困",
+                          "用脑疲劳",
+                          "背书记不住",
+                          "成绩差焦虑",
+                          "落后掉队焦虑",
+                          "认知缺口",
+                          "智商税质疑",
+                          "实证质疑",
+                          "安全质疑",
+                          "自责/同辈压力",
+                          "关键期紧迫",
+                          "价格顾虑",
+                          "稀缺抢购",
+                          "营养缺口",
+                          "口味挑食",
+                          "效果存疑",
+                          "无明确痛点"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "dimension": {
+                        "const": "product_expression"
+                      }
+                    },
+                    "required": [
+                      "dimension"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "讲成分规格",
+                          "讲效果承诺",
+                          "讲信任背书",
+                          "讲价格促销",
+                          "讲认知冲突"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "dimension": {
+                        "const": "time_point"
+                      }
+                    },
+                    "required": [
+                      "dimension"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "年龄年级",
+                          "过去现在以后",
+                          "促销直播时间",
+                          "年份",
+                          "时长",
+                          "时段频次",
+                          "关键期黄金期"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "timing": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "timing"
+              ]
+            },
+            "then": {
+              "properties": {
+                "start_sec": {
+                  "type": "null"
+                },
+                "end_sec": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "start_sec": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "end_sec": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "missing_data": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yibu Douyin video analysis",
+  "description": "Generated from taxonomy.json. Run validate_analysis.py for cross-field constraints: finite timestamps, end after start, unique IDs, valid local evidence references and modalities, disjoint need/pain evidence, exact quotes, selected-label matching and required copywriting grounds.",
+  "$defs": {
+    "personAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "达人",
+            "无人",
+            "素人",
+            "明星",
+            "品牌方",
+            "网络素材",
+            "专家",
+            "AI数字人",
+            null
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ambiguous",
+            "insufficient_evidence",
+            "not_present",
+            "observed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "description": "One primary enum label; detail may describe multiple entities. Referenced evidence must belong to the visual family.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "达人",
+                  "无人",
+                  "素人",
+                  "明星",
+                  "品牌方",
+                  "网络素材",
+                  "专家",
+                  "AI数字人"
+                ]
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "label": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "locationAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "户外街景",
+            "桌面/静物摆拍",
+            "车内",
+            "居家生活",
+            "展会/总部/演播",
+            "餐饮场所",
+            "产品特写",
+            "访谈/办公",
+            "交通场地",
+            "线下门店/仓储",
+            "动画/特效/贴片",
+            "实验室/检测",
+            "直播间",
+            "医院/诊室",
+            null
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ambiguous",
+            "insufficient_evidence",
+            "not_present",
+            "observed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "description": "One primary enum label; detail may describe multiple entities. Referenced evidence must belong to the visual family.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "户外街景",
+                  "桌面/静物摆拍",
+                  "车内",
+                  "居家生活",
+                  "展会/总部/演播",
+                  "餐饮场所",
+                  "产品特写",
+                  "访谈/办公",
+                  "交通场地",
+                  "线下门店/仓储",
+                  "动画/特效/贴片",
+                  "实验室/检测",
+                  "直播间",
+                  "医院/诊室"
+                ]
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "label": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "product_formAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "促销堆头",
+            "盒装产品",
+            "罐装产品",
+            "软糖/胶囊",
+            "品牌/权威画面",
+            "成分/概念图",
+            "无产品·情景画面",
+            "其他品牌包装",
+            null
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ambiguous",
+            "insufficient_evidence",
+            "not_present",
+            "observed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "description": "One primary enum label; detail may describe multiple entities. Referenced evidence must belong to the visual family.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "促销堆头",
+                  "盒装产品",
+                  "罐装产品",
+                  "软糖/胶囊",
+                  "品牌/权威画面",
+                  "成分/概念图",
+                  "无产品·情景画面",
+                  "其他品牌包装"
+                ]
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "label": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "product_expressionAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "讲成分规格",
+            "讲效果承诺",
+            "讲信任背书",
+            "讲价格促销",
+            "讲认知冲突",
+            null
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ambiguous",
+            "insufficient_evidence",
+            "not_present",
+            "observed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "description": "One primary enum label; detail may describe multiple entities. Referenced evidence must belong to the text family.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "讲成分规格",
+                  "讲效果承诺",
+                  "讲信任背书",
+                  "讲价格促销",
+                  "讲认知冲突"
+                ]
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "label": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "actionAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "口播讲解演示",
+            "权威检测科普",
+            "剧情情景演示",
+            "手部操作产品",
+            "产品静态展示",
+            null
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ambiguous",
+            "insufficient_evidence",
+            "not_present",
+            "observed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "description": "One primary enum label; detail may describe multiple entities. Referenced evidence must belong to the visual family.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "口播讲解演示",
+                  "权威检测科普",
+                  "剧情情景演示",
+                  "手部操作产品",
+                  "产品静态展示"
+                ]
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "label": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "consumer_needAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "升学焦虑痛点",
+            "学业成绩焦虑",
+            "营养效果期待",
+            "促销囤货机制",
+            "安全口感安心",
+            "从众认同需求",
+            "年龄学段营养需求",
+            "价格利益需求",
+            "质疑求证钩子",
+            "稀缺紧迫需求",
+            null
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ambiguous",
+            "insufficient_evidence",
+            "not_present",
+            "observed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "description": "One primary enum label; detail may describe multiple entities. Referenced evidence must belong to the text family.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "升学焦虑痛点",
+                  "学业成绩焦虑",
+                  "营养效果期待",
+                  "促销囤货机制",
+                  "安全口感安心",
+                  "从众认同需求",
+                  "年龄学段营养需求",
+                  "价格利益需求",
+                  "质疑求证钩子",
+                  "稀缺紧迫需求"
+                ]
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "label": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "time_pointAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "年龄年级",
+            "过去现在以后",
+            "促销直播时间",
+            "年份",
+            "时长",
+            "时段频次",
+            "关键期黄金期",
+            null
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ambiguous",
+            "insufficient_evidence",
+            "not_present",
+            "observed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "description": "One primary enum label; detail may describe multiple entities. Referenced evidence must belong to the text family.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "年龄年级",
+                  "过去现在以后",
+                  "促销直播时间",
+                  "年份",
+                  "时长",
+                  "时段频次",
+                  "关键期黄金期"
+                ]
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "label": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "shot_scaleAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "特写",
+            "近景",
+            "中景",
+            "全景",
+            null
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ambiguous",
+            "insufficient_evidence",
+            "not_present",
+            "observed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "description": "One primary enum label; detail may describe multiple entities. Referenced evidence must belong to the visual family.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "特写",
+                  "近景",
+                  "中景",
+                  "全景"
+                ]
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "label": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pain_pointAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "压力大",
+            "上课犯困",
+            "用脑疲劳",
+            "背书记不住",
+            "成绩差焦虑",
+            "落后掉队焦虑",
+            "认知缺口",
+            "智商税质疑",
+            "实证质疑",
+            "安全质疑",
+            "自责/同辈压力",
+            "关键期紧迫",
+            "价格顾虑",
+            "稀缺抢购",
+            "营养缺口",
+            "口味挑食",
+            "效果存疑",
+            "无明确痛点",
+            null
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ambiguous",
+            "insufficient_evidence",
+            "not_present",
+            "observed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "description": "One primary enum label; detail may describe multiple entities. Referenced evidence must belong to the text family.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "压力大",
+                  "上课犯困",
+                  "用脑疲劳",
+                  "背书记不住",
+                  "成绩差焦虑",
+                  "落后掉队焦虑",
+                  "认知缺口",
+                  "智商税质疑",
+                  "实证质疑",
+                  "安全质疑",
+                  "自责/同辈压力",
+                  "关键期紧迫",
+                  "价格顾虑",
+                  "稀缺抢购",
+                  "营养缺口",
+                  "口味挑食",
+                  "效果存疑",
+                  "无明确痛点"
+                ]
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "label": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
